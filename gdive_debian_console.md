@@ -88,7 +88,7 @@
    DEST_DIR="gdrive:DebianBackups"
    LOG_FILE="/var/log/rclone-backup.log"
 
-   /usr/bin/rclone copy "\(SOURCE_DIR" "\)DEST_DIR" \
+   /usr/bin/rclone copy "SOURCE_DIR" "DEST_DIR" \
      --config=/root/.config/rclone/rclone.conf \
      --transfers=4 \
      --checkers=8 \
@@ -97,13 +97,13 @@
      --retries=5 \
      --low-level-retries=10 \
      --drive-chunk-size=64M \
-     --log-file="\$LOG_FILE" \
+     --log-file="$LOG_FILE" \
      --log-level=INFO
 
-   /usr/bin/rclone delete "\$DEST_DIR" \
+   /usr/bin/rclone delete "$DEST_DIR" \
      --min-age 30d \
      --config=/root/.config/rclone/rclone.conf \
-     --log-file="\$LOG_FILE" \
+     --log-file="$LOG_FILE" \
      --log-level=INFO
    ```
 3. Назначьте права на выполнение скрипта:
